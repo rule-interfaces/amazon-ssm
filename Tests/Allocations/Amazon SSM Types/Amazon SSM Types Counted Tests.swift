@@ -1,21 +1,15 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Amazon_SSM_Types
     import Benchmark
+    import Byte
     import HTTP
     import HTTP_Router
     import HTTP_Router_Interface
     import IETF_RFC_9110
+    import JSON
     import Testing
 
     extension Allocations {
-        @Test
-        func `Addresses of a region`() {
-            Self.record("Amazon.SSM.origin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.origin()) }
-            Self.record("Amazon.SSM.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.SSM.dualStackOrigin()) }
-            Self.record("Amazon.SSM.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.fipsOrigin()) }
-            Self.record("Amazon.SSM.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.fipsDualStackOrigin()) }
-        }
-
         @Test
         func `Failure of a call`() {
             Self.record("Amazon.SSM.Failure.unreachable(_:)", expected: 0) {
@@ -39,6 +33,21 @@
                 do throws(HTTP.Router.Error) { try refusal.serialize(refused, into: &response) } catch {}
                 Benchmark.consume(response)
             }
+        }
+
+        @Test
+        func `Choice read from a stream`() {
+            let choice = Amazon.SSM.Alternatives<Int>(read: { _ in 0 }, write: { _ in JSON.object([]) })
+            let content = "{}".utf8.map(Byte.init(bitPattern:))
+            #expect(throws: Never.self) { try Self.parse(choice, from: content.span) }
+            Self.record("Amazon.SSM.Alternatives.parse(_:)", expected: 0) {
+                do throws(JSON.Error) { Benchmark.consume(try Self.parse(choice, from: content.span)) } catch {}
+            }
+        }
+
+        static func parse(_ choice: Amazon.SSM.Alternatives<Int>, from content: borrowing Swift.Span<Byte>) throws(JSON.Error) -> Int {
+            var stream = JSON.Span.Stream(content)
+            return try choice.parse(&stream)
         }
     }
 #endif

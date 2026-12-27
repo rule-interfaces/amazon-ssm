@@ -1,6 +1,6 @@
 # amazon-ssm
 
-An unofficial interface for the Amazon API. Not affiliated with Amazon.
+An unofficial interface for the Amazon API. Not affiliated with or endorsed by Amazon.
 
 The whole API of Amazon Systems Manager in Swift: contracts, types and a signed HTTP client
 
