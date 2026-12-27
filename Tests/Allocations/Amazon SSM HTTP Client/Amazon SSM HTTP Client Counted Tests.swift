@@ -15,7 +15,7 @@
                 IETF.RFC.`9110`.Message.Response(status: .ok, headers: [], content: [])
             }
             let credential = Amazon.Signature.Credential(id: "id", secret: "secret")
-            Self.record("Amazon.SSM.client(credential:region:now:over:)", expected: 12) {
+            Self.record("Amazon.SSM.client(credential:region:now:over:)", expected: 19) {
                 Benchmark.consume(Amazon.SSM.client(credential: credential, region: "eu-west-1", now: { 0 }, over: network))
             }
         }

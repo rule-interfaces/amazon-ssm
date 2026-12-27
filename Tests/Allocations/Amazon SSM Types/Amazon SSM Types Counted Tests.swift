@@ -9,6 +9,14 @@
 
     extension Allocations {
         @Test
+        func `Addresses of a region`() {
+            Self.record("Amazon.SSM.origin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.origin()) }
+            Self.record("Amazon.SSM.dualStackOrigin(region:)", expected: 2) { Benchmark.consume(Amazon.SSM.dualStackOrigin()) }
+            Self.record("Amazon.SSM.fipsOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.fipsOrigin()) }
+            Self.record("Amazon.SSM.fipsDualStackOrigin(region:)", expected: 3) { Benchmark.consume(Amazon.SSM.fipsDualStackOrigin()) }
+        }
+
+        @Test
         func `Failure of a call`() {
             Self.record("Amazon.SSM.Failure.unreachable(_:)", expected: 0) {
                 Benchmark.consume(Amazon.SSM.Failure.unreachable(HTTP.Router.Error.mismatch))
