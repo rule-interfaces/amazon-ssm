@@ -85,7 +85,6 @@ let package = Package(
             dependencies: [
                 .target(name: "Amazon SSM Contracts 1"),
                 .target(name: "Amazon SSM Types"),
-                .product(name: "Coder Macros", package: "coder"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
@@ -93,7 +92,6 @@ let package = Package(
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "JSON", package: "json"),
-                .product(name: "JSON Macros", package: "json"),
             ]
         ),
         .target(
@@ -126,12 +124,12 @@ let package = Package(
                 .target(name: "Amazon SSM"),
                 .target(name: "Amazon SSM HTTP Client"),
                 .target(name: "Amazon SSM Test Support"),
-                .product(name: "Amazon Signature", package: "amazon-signature"),
+                .product(name: "Amazon Signature", package: "amazon-signature", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "Byte", package: "byte"),
                 .product(name: "File System", package: "file-system"),
                 .product(name: "HTTP", package: "http"),
-                .product(name: "HTTP Client", package: "http-client"),
-                .product(name: "HTTP Client Interface", package: "http-client"),
+                .product(name: "HTTP Client", package: "http-client", condition: .when(traits: ["HTTPClient"])),
+                .product(name: "HTTP Client Interface", package: "http-client", condition: .when(traits: ["HTTPClient"])),
                 .product(name: "HTTP Router", package: "http-router"),
                 .product(name: "HTTP Router Interface", package: "http-router"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
