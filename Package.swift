@@ -32,11 +32,6 @@ let package = Package(
             branch: "main",
             traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
         ),
-        .package(
-            url: "https://github.com/rule-codes/openapi",
-            branch: "main",
-            traits: [.trait(name: "Command", condition: .when(traits: ["Generator"]))]
-        ),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Either", "Interface", "JSON"]),
@@ -114,8 +109,7 @@ let package = Package(
         .executableTarget(
             name: "Amazon SSM Generator",
             dependencies: [
-                .product(name: "Amazon Smithy Command", package: "amazon-smithy", condition: .when(traits: ["Generator"])),
-                .product(name: "OpenAPI Interface Command", package: "openapi", condition: .when(traits: ["Generator"])),
+                .product(name: "Amazon Smithy Command", package: "amazon-smithy", condition: .when(traits: ["Generator"]))
             ]
         ),
         .testTarget(
