@@ -2707,6 +2707,7 @@ extension AmazonSSMContracts1.Request {
         @Named("AlarmConfiguration")
         public var alarmConfiguration: Amazon.SSM.AlarmConfiguration?
 
+        @inline(never)
         public init(
             windowId: String,
             taskArn: String,
@@ -3473,6 +3474,7 @@ extension AmazonSSMContracts1.Request {
         @Named("AlarmConfiguration")
         public var alarmConfiguration: Amazon.SSM.AlarmConfiguration?
 
+        @inline(never)
         public init(
             windowId: String,
             windowTaskId: String,

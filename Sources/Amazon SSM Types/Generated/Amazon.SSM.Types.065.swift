@@ -8,6 +8,7 @@ extension Amazon.SSM {
         @Named("AutomationExecution")
         public var automationExecution: Amazon.SSM.AutomationExecution?
 
+        @inline(never)
         public init(automationExecution: Amazon.SSM.AutomationExecution? = nil) {
             self.automationExecution = automationExecution
         }

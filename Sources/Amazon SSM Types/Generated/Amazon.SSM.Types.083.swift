@@ -38,6 +38,7 @@ extension Amazon.SSM {
         @Named("AlarmConfiguration")
         public var alarmConfiguration: Amazon.SSM.AlarmConfiguration?
 
+        @inline(never)
         public init(
             windowId: String? = nil,
             windowTaskId: String? = nil,

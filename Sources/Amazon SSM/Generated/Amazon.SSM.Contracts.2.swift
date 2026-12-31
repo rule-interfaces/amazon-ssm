@@ -1,5 +1,4 @@
 public import Amazon_SSM_Contracts_1
-public import Amazon_SSM_Types
 
 extension Amazon.SSM {
     public struct Path: Sendable {

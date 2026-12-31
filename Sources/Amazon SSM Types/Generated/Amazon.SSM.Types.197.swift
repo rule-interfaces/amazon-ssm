@@ -80,6 +80,7 @@ extension Amazon.SSM {
         @Named("TargetsSummary")
         public var targetsSummary: Amazon.SSM.TargetsSummary?
 
+        @inline(never)
         public init(
             automationExecutionId: String? = nil,
             documentName: String? = nil,
