@@ -38,7 +38,7 @@
         @Test
         func `Choice read from a stream`() {
             let choice = Amazon.SSM.Alternatives<Int>(read: { _ in 0 }, write: { _ in JSON.object([]) })
-            let content = "{}".utf8.map(Byte.init(bitPattern:))
+            let content = [Byte](utf8: "{}")
             #expect(throws: Never.self) { try Self.parse(choice, from: content.span) }
             Self.record("Amazon.SSM.Alternatives.parse(_:)", expected: 0) {
                 do throws(JSON.Error) { Benchmark.consume(try Self.parse(choice, from: content.span)) } catch {}

@@ -12,7 +12,7 @@ extension `Amazon.SSM.API.Laws Tests` {
         let sent = try Amazon.SSM.API.router.request(for: call).content
         let ssm = Amazon.SSM.API(sending: { (asked: HTTP.Router.Request) async throws(Never) -> HTTP.Router.Response in
             guard asked.content == sent else { return HTTP.Router.Response(status: .notFound) }
-            return HTTP.Router.Response(status: .ok, headers: [], content: "{\"Parameter\":{\"Value\":\"value\"}}".utf8.map(Byte.init(bitPattern:)))
+            return HTTP.Router.Response(status: .ok, headers: [], content: [Byte](utf8: "{\"Parameter\":{\"Value\":\"value\"}}"))
         })
 
         #expect(try Amazon.SSM.API.Laws.reads(call))
